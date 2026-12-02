@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7c4dff">
+<title>Bé Ngoan – Vương quốc Sao</title>
+<style>
+:root{--p:#7c4dff;--y:#ffc400;--g:#2ecc71;--r:#ff5252;--b:#29b6f6;--bg:#fff7e6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#e8f4ff,#fff7e6 60%);min-height:100vh;color:#33265c;user-select:none}
+#app{max-width:640px;margin:0 auto;padding:12px 14px 90px}
+h1{font-size:26px;margin:6px 0;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;border:0;cursor:pointer;border-radius:18px;padding:12px 16px;font-weight:700;transition:transform .1s}
+button:active{transform:scale(.93)}
+.btn{background:var(--p);color:#fff;box-shadow:0 4px 0 #5a35c9}
+.btn.g{background:var(--g);box-shadow:0 4px 0 #1f9a52}.btn.r{background:var(--r);box-shadow:0 4px 0 #c43a3a}.btn.y{background:var(--y);color:#533;box-shadow:0 4px 0 #c99a00}.btn.w{background:#fff;color:var(--p);box-shadow:0 4px 0 #ddd}
+.card{background:#fff;border-radius:26px;padding:16px;margin:12px 0;box-shadow:0 6px 18px #7c4dff22}
+.kid{display:flex;align-items:center;gap:14px;cursor:pointer;border:4px solid transparent}
+.av{font-size:54px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.name{font-size:22px;font-weight:800}
+.pts{font-size:20px;font-weight:800;color:#d48a00}
+.bar{height:16px;background:#eee;border-radius:10px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--y),#ff9100);border-radius:10px;transition:width .6s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task{background:#fff;border-radius:22px;padding:14px 8px;text-align:center;box-shadow:0 5px 0 #0001;border:3px solid #eee;font-weight:700}
+.task .ic{font-size:44px;display:block}
+.task.good{border-color:#b9f0cf}.task.bad{border-color:#ffd0d0}
+.task small{display:block;font-size:15px;margin-top:4px}
+.pet{font-size:110px;text-align:center;animation:bob 2s infinite ease-in-out;line-height:1.1}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.big{font-size:42px;font-weight:900;text-align:center;color:#d48a00}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.badge{width:72px;text-align:center;font-size:11px}.badge b{display:block;font-size:34px}.badge.off{filter:grayscale(1);opacity:.35}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px;box-shadow:0 -4px 16px #0002}
+nav button{background:none;font-size:13px;padding:6px 14px;color:#8a7bb5}nav button.on{color:var(--p)}nav button span{display:block;font-size:26px}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal>div{background:#fff;border-radius:28px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+input,select{font:inherit;padding:10px;border-radius:12px;border:2px solid #ddd;width:100%;margin:4px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.pin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pin button{background:#f0eaff;font-size:24px}
+.log{font-size:14px;padding:6px 0;border-bottom:1px dashed #eee;display:flex;justify-content:space-between}
+.little .task small,.little .name{font-size:20px}.little .task .ic{font-size:70px}.little .pet{font-size:150px}
+.teen .pet{font-size:70px}.teen .task .ic{font-size:30px}.teen .grid{grid-template-columns:1fr}.teen .task{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px}
+.fly{position:fixed;font-size:40px;pointer-events:none;z-index:99;animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+.toast{position:fixed;top:30%;left:50%;transform:translateX(-50%);background:#fff;padding:18px 28px;border-radius:26px;font-size:28px;font-weight:900;z-index:100;box-shadow:0 10px 40px #0004;animation:pop .4s;text-align:center}
+@keyframes pop{from{transform:translateX(-50%) scale(.3)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const AV=["🦁","🐯","🐼","🦊","🐰","🐻","🦄","🐸","🐧","🐵","🦖","🐱"];
+const CLR=["#ffe0e0","#e0f0ff","#e3ffe8","#fff3c9","#f0e3ff","#ffe8d1"];
+// Thú cưng lớn dần theo cấp
+const PET=[["🥚","Trứng thần kỳ"],["🐣","Gà con"],["🐥","Gà lông vàng"],["🐤","Gà dũng cảm"],["🦆","Vịt bơi lội"],["🦉","Cú thông thái"],["🦅","Đại bàng"],["🐲","Rồng nhỏ"],["🐉","Rồng thần"],["👑","Vua Sao"]];
+const LV=60; // mỗi cấp cần 60 sao tích lũy
+const DEF={pin:"1234",kids:[],
+tasks:[
+{id:1,t:"Điểm cao ở trường",i:"💯",p:10},{id:2,t:"Giúp bố mẹ việc nhà",i:"🧹",p:5},{id:3,t:"Trông em",i:"👶",p:8},
+{id:4,t:"Học bài đúng giờ",i:"📚",p:5},{id:5,t:"Đi ngủ đúng giờ",i:"😴",p:5},{id:6,t:"Làm việc tốt",i:"💖",p:5},
+{id:7,t:"Tự dọn đồ chơi",i:"🧸",p:3},{id:8,t:"Ăn cơm ngoan",i:"🍚",p:3},
+{id:20,t:"Không học bài đúng giờ",i:"⏰",p:-5},{id:21,t:"Đi ngủ muộn",i:"🌙",p:-5},{id:22,t:"Cãi lời bố mẹ",i:"😠",p:-8},{id:23,t:"Đánh/nói tục",i:"🙊",p:-10}],
+rewards:[{id:1,t:"Xem phim cuối tuần",i:"🎬",c:50},{id:2,t:"Ăn kem",i:"🍦",c:30},{id:3,t:"Đi công viên",i:"🎡",c:100},{id:4,t:"Thêm 30 phút chơi game",i:"🎮",c:60},{id:5,t:"Quà bất ngờ",i:"🎁",c:200}],
+badges:[["first","🌟","Sao đầu tiên"],["h100","💎","100 sao"],["h500","🏆","500 sao"],["str3","🔥","3 ngày liên tiếp"],["str7","🚀","7 ngày liên tiếp"],["help","🦸","Anh hùng việc nhà"],["lv3","🐤","Lên cấp 3"],["buy","🛍️","Đổi quà đầu tiên"]]};
+let S=JSON.parse(localStorage.getItem("benganoan")||"null")||DEF;
+if(!S.kids.length)S.kids=[];
+let view="home",kid=null,tab="tasks";
+const save=()=>localStorage.setItem("benganoan",JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const K=id=>S.kids.find(k=>k.id==id);
+const lvl=k=>Math.min(PET.length-1,Math.floor((k.xp||0)/LV));
+const today=()=>new Date().toISOString().slice(0,10);
+// âm thanh
+let AC;function beep(a,b=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();a.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type=b?"sawtooth":"triangle";o.connect(g);g.connect(AC.destination);const t=AC.currentTime+i*.12;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.3)})}catch(e){}}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="vi-VN";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function burst(em,n=14){for(let i=0;i<n;i++){const e=document.createElement("div");e.className="fly";e.textContent=em[i%em.length];e.style.left="50%";e.style.top="40%";e.style.setProperty("--x",(Math.random()*500-250)+"px");e.style.setProperty("--y",(Math.random()*-400-50)+"px");document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}}
+function toast(h){const d=document.createElement("div");d.className="toast";d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+// mã PIN
+function askPin(ok){let v="";const m=document.createElement("div");m.className="modal";
+ const draw=()=>{m.innerHTML=`<div style="text-align:center"><h2>🔒 Mật mã bố mẹ</h2><div style="font-size:36px;letter-spacing:10px">${"●".repeat(v.length)||"&nbsp;"}</div><div class="pin">${[1,2,3,4,5,6,7,8,9,"✖",0,"⌫"].map(x=>`<button data-k="${x}">${x}</button>`).join("")}</div></div>`;
+ m.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=="✖")return m.remove();if(k=="⌫")v=v.slice(0,-1);else v+=k;if(v.length==S.pin.length){if(v==S.pin){m.remove();ok()}else{beep([200,150],1);v="";}}draw()})};
+ draw();m.onclick=e=>{if(e.target==m)m.remove()};document.body.appendChild(m)}
+// chấm điểm
+function award(k,t){const first=!k.log.length;
+ k.pts=Math.max(0,k.pts+t.p);if(t.p>0){k.xp=(k.xp||0)+t.p}
+ k.log.unshift({d:Date.now(),t:t.t,i:t.i,p:t.p});k.log=k.log.slice(0,200);
+ if(t.p>0){const td=today();if(k.last!=td){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);k.streak=k.last==y?(k.streak||0)+1:1;k.last=td}
+  if(t.id==2)k.helps=(k.helps||0)+1}
+ const before=k._lv||0,now=lvl(k);k._lv=now;const nb=[];
+ const give=id=>{if(!k.b.includes(id)){k.b.push(id);nb.push(S.badges.find(x=>x[0]==id))}};
+ if(t.p>0)give("first");if(k.xp>=100)give("h100");if(k.xp>=500)give("h500");if((k.streak||0)>=3)give("str3");if((k.streak||0)>=7)give("str7");if((k.helps||0)>=10)give("help");if(now>=2)give("lv3");
+ save();
+ if(t.p>0){beep([523,659,784,1047]);burst(["⭐","✨","🌟","🎉"]);toast(`+${t.p} ⭐<br><small>Giỏi lắm ${k.n}!</small>`);if(k.mode=="little")say(`Giỏi quá ${k.n} ơi! Được cộng ${t.p} sao`)}
+ else{beep([300,220],1);toast(`${t.p} ⭐<br><small>Mai mình cố gắng nhé</small>`);if(k.mode=="little")say(`${k.n} ơi, mai mình cố gắng nhé`)}
+ if(now>before&&t.p>0){setTimeout(()=>{burst(["🎊","🎉","👑"],24);toast(`🎉 Thú cưng lên cấp!<br>${PET[now][0]} ${PET[now][1]}`);beep([523,659,784,1047,1319])},1900)}
+ nb.forEach((b,i)=>setTimeout(()=>{toast(`Huy hiệu mới!<br>${b[1]} ${b[2]}`);burst([b[1]])},2200+i*2000));
+ render()}
+// màn hình
+function render(){const a=$("#app");
+ if(view=="home")return home(a);if(view=="kid")return kidView(a);if(view=="set")return settings(a)}
+function home(a){S.kids.forEach(k=>k._lv=lvl(k));
+ const sorted=[...S.kids].sort((x,y)=>(y.xp||0)-(x.xp||0));
+ a.innerHTML=`<div class="top"><h1>⭐ Vương quốc Sao ⭐</h1><button class="btn w" id="st">⚙️</button></div>
+ ${S.kids.length?"":`<div class="card" style="text-align:center"><div class="pet">🥚</div><h2>Chào mừng cả nhà!</h2><p>Bấm nút bên dưới để thêm bé đầu tiên.</p></div>`}
+ ${sorted.map(k=>`<div class="card kid" data-id="${k.id}" style="border-color:${k.c}"><div class="av" style="background:${k.c}">${k.a}</div><div style="flex:1"><div class="name">${k.n} ${PET[lvl(k)][0]}</div><div class="pts">⭐ ${k.pts} sao</div><div class="bar"><i style="width:${((k.xp||0)%LV)/LV*100}%"></i></div><small>Cấp ${lvl(k)+1} · ${PET[lvl(k)][1]}${(k.streak||0)>1?` · 🔥${k.streak} ngày`:""}</small></div></div>`).join("")}
+ <button class="btn g" style="width:100%;margin-top:8px" id="add">➕ Thêm bé</button>`;
+ $("#st").onclick=()=>askPin(()=>{view="set";render()});
+ $("#add").onclick=()=>askPin(addKid);
+ a.querySelectorAll(".kid").forEach(c=>c.onclick=()=>{kid=c.dataset.id;tab="tasks";view="kid";render()})}
+function addKid(){const m=document.createElement("div");m.className="modal";let av=AV[S.kids.length%AV.length],c=CLR[S.kids.length%CLR.length];
+ m.innerHTML=`<div><h2>Thêm bé</h2>Tên bé<input id="kn" placeholder="Tên bé">
+ Chọn nhân vật<div style="display:flex;flex-wrap:wrap;gap:6px" id="avs">${AV.map(x=>`<button class="btn w" data-a="${x}" style="font-size:30px;padding:6px 10px">${x}</button>`).join("")}</div>
+ Lứa tuổi<select id="km"><option value="little">3–6 tuổi (hình to, có giọng đọc)</option><option value="mid" selected>6–10 tuổi</option><option value="teen">10–15 tuổi (gọn, kiểu game)</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn r" id="x">Hủy</button><button class="btn g" id="ok">Lưu</button></div></div>`;
+ document.body.appendChild(m);m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{av=b.dataset.a;m.querySelectorAll("[data-a]").forEach(x=>x.style.outline="");b.style.outline="4px solid var(--p)"});
+ $("#x").onclick=()=>m.remove();$("#ok").onclick=()=>{const n=$("#kn").value.trim();if(!n)return;S.kids.push({id:Date.now(),n,a:av,c,mode:$("#km").value,pts:0,xp:0,log:[],b:[],streak:0});save();m.remove();render()}}
+function kidView(a){const k=K(kid);if(!k){view="home";return render()}
+ const L=lvl(k);
+ let body="";
+ if(tab=="tasks")body=`<div class="grid">${S.tasks.map(t=>`<div class="task ${t.p>0?"good":"bad"}" data-t="${t.id}"><span class="ic">${t.i}</span>${t.t}<small>${t.p>0?"+":""}${t.p} ⭐</small></div>`).join("")}</div><p style="text-align:center;color:#8a7bb5">🔒 Bố mẹ bấm vào để chấm điểm</p>`;
+ if(tab=="shop")body=`<div class="grid">${S.rewards.map(r=>`<div class="task" data-r="${r.id}" style="${k.pts>=r.c?"border-color:var(--g)":"opacity:.55"}"><span class="ic">${r.i}</span>${r.t}<small>⭐ ${r.c}</small></div>`).join("")}</div><p style="text-align:center;color:#8a7bb5">Cố lên! Đủ sao thì bố mẹ sẽ đổi quà cho con</p>`;
+ if(tab=="badge")body=`<div class="card"><div class="badges">${S.badges.map(b=>`<div class="badge ${k.b.includes(b[0])?"":"off"}"><b>${b[1]}</b>${b[2]}</div>`).join("")}</div></div>
+  <div class="card"><b>Lịch sử gần đây</b>${k.log.slice(0,25).map(l=>`<div class="log"><span>${l.i} ${l.t}</span><b style="color:${l.p>0?"#1f9a52":"#d33"}">${l.p>0?"+":""}${l.p}</b></div>`).join("")||"<p>Chưa có gì. Mình bắt đầu nào!</p>"}</div>`;
+ a.className=k.mode;
+ a.innerHTML=`<div class="top"><button class="btn w" id="bk">⬅️</button><div class="name">${k.n}</div><div class="pts">⭐ ${k.pts}</div></div>
+ <div class="card" style="background:${k.c}"><div class="pet" id="pet">${PET[L][0]}</div><div style="text-align:center;font-weight:800">${PET[L][1]} · Cấp ${L+1}</div><div class="bar"><i style="width:${((k.xp||0)%LV)/LV*100}%"></i></div><div style="text-align:center;font-size:13px">Còn ${LV-((k.xp||0)%LV)} sao nữa là lên cấp</div></div>
+ ${body}
+ <nav>${[["tasks","🎯","Nhiệm vụ"],["shop","🎁","Đổi quà"],["badge","🏅","Thành tích"]].map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("")}</nav>`;
+ $("#bk").onclick=()=>{view="home";a.className="";render()};
+ $("#pet").onclick=()=>{beep([600,800]);burst([PET[L][0],"💕"],6)};
+ a.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+ a.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>askPin(()=>award(k,S.tasks.find(t=>t.id==b.dataset.t))));
+ a.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=S.rewards.find(x=>x.id==b.dataset.r);if(k.pts<r.c){beep([200],1);return toast("Chưa đủ sao 😊")}
+  askPin(()=>{k.pts-=r.c;k.log.unshift({d:Date.now(),t:"Đổi quà: "+r.t,i:r.i,p:-r.c});if(!k.b.includes("buy"))k.b.push("buy");save();beep([523,659,784,1047]);burst([r.i,"🎉"],16);toast(`${r.i} ${r.t}<br><small>Đã đổi thành công!</small>`);render()})})}
+function settings(a){a.className="";
+ a.innerHTML=`<div class="top"><button class="btn w" id="bk">⬅️</button><h1>⚙️ Cài đặt</h1><span></span></div>
+ <div class="card"><b>Nhiệm vụ</b> (số dương = cộng, số âm = trừ)${S.tasks.map(t=>`<div class="row"><span style="flex:0 0 36px;font-size:26px">${t.i}</span><input value="${t.t}" data-tt="${t.id}"><input type="number" value="${t.p}" data-tp="${t.id}" style="flex:0 0 70px"><button class="btn r" data-td="${t.id}" style="flex:0 0 44px;padding:8px">✖</button></div>`).join("")}<button class="btn g" id="at">➕ Thêm nhiệm vụ</button></div>
+ <div class="card"><b>Cửa hàng quà</b>${S.rewards.map(t=>`<div class="row"><span style="flex:0 0 36px;font-size:26px">${t.i}</span><input value="${t.t}" data-rt="${t.id}"><input type="number" value="${t.c}" data-rc="${t.id}" style="flex:0 0 70px"><button class="btn r" data-rd="${t.id}" style="flex:0 0 44px;padding:8px">✖</button></div>`).join("")}<button class="btn g" id="ar">➕ Thêm quà</button></div>
+ <div class="card"><b>Các bé</b>${S.kids.map(k=>`<div class="row"><span style="flex:0 0 36px;font-size:26px">${k.a}</span><span>${k.n}</span><button class="btn y" data-kp="${k.id}">± Sao</button><button class="btn r" data-kd="${k.id}" style="flex:0 0 44px;padding:8px">🗑️</button></div>`).join("")}</div>
+ <div class="card"><b>Mật mã bố mẹ</b><input id="np" value="${S.pin}" inputmode="numeric" maxlength="6"><small>Mặc định 1234, nên đổi để bé không tự chấm điểm.</small></div>
+ <div class="card"><b>Sao lưu / chuyển sang điện thoại khác</b><div class="row" style="margin-top:8px"><button class="btn" id="ex">📤 Xuất dữ liệu</button><button class="btn" id="im">📥 Nhập dữ liệu</button></div><small>Xuất ra rồi gửi cho bố/mẹ qua Zalo để đồng bộ.</small></div>`;
+ const E=(s,f)=>a.querySelectorAll(s).forEach(f);
+ $("#bk").onclick=()=>{save();view="home";render()};
+ E("[data-tt]",i=>i.onchange=()=>{S.tasks.find(t=>t.id==i.dataset.tt).t=i.value;save()});
+ E("[data-tp]",i=>i.onchange=()=>{S.tasks.find(t=>t.id==i.dataset.tp).p=+i.value;save()});
+ E("[data-td]",b=>b.onclick=()=>{S.tasks=S.tasks.filter(t=>t.id!=b.dataset.td);save();render()});
+ E("[data-rt]",i=>i.onchange=()=>{S.rewards.find(t=>t.id==i.dataset.rt).t=i.value;save()});
+ E("[data-rc]",i=>i.onchange=()=>{S.rewards.find(t=>t.id==i.dataset.rc).c=+i.value;save()});
+ E("[data-rd]",b=>b.onclick=()=>{S.rewards=S.rewards.filter(t=>t.id!=b.dataset.rd);save();render()});
+ E("[data-kp]",b=>b.onclick=()=>{const v=prompt("Cộng/trừ bao nhiêu sao? (ví dụ 10 hoặc -5)");if(v&&!isNaN(v)){const k=K(b.dataset.kp);k.pts=Math.max(0,k.pts+ +v);if(+v>0)k.xp=(k.xp||0)+ +v;k.log.unshift({d:Date.now(),t:"Bố mẹ điều chỉnh",i:"✏️",p:+v});save();toast("Đã cập nhật")}});
+ E("[data-kd]",b=>b.onclick=()=>{if(confirm("Xóa bé này và toàn bộ điểm? Không khôi phục được."))S.kids=S.kids.filter(k=>k.id!=b.dataset.kd),save(),render()});
+ $("#np").onchange=e=>{if(/^\d{4,6}$/.test(e.target.value)){S.pin=e.target.value;save();toast("Đã đổi mật mã")}else{toast("Mật mã 4–6 số");e.target.value=S.pin}};
+ $("#at").onclick=()=>{const t=prompt("Tên nhiệm vụ?");if(!t)return;const p=+prompt("Số sao? (âm nếu là trừ điểm)","5");const i=prompt("Biểu tượng (1 emoji)","⭐")||"⭐";S.tasks.push({id:Date.now(),t,p,i});save();render()};
+ $("#ar").onclick=()=>{const t=prompt("Tên phần quà?");if(!t)return;const c=+prompt("Giá bao nhiêu sao?","50");const i=prompt("Biểu tượng (1 emoji)","🎁")||"🎁";S.rewards.push({id:Date.now(),t,c,i});save();render()};
+ $("#ex").onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:"application/json"});const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="be-ngoan-"+today()+".json";l.click()};
+ $("#im").onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".json";f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.kids)throw 0;if(confirm("Thay toàn bộ dữ liệu hiện tại bằng bản này?")){S=d;save();render();toast("Đã nhập")}}catch(e){alert("File không đúng")}};r.readAsText(f.files[0])};f.click()}}
+render();
+</script>
+</body>
+</html>
