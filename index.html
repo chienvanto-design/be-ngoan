@@ -111,12 +111,15 @@ function award(k,t){const first=!k.log.length;
 // ===== ĐỒNG BỘ TỰ ĐỘNG (Supabase) =====
 const SB="https://civswoincqfvqvqznsnf.supabase.co",SK="sb_publishable_PxJEnpbrvGGnbyEs0h0i1w_jtiQ12xI";
 let FC=localStorage.getItem("bn_code")||"",pend=null;
-(function(){const m=location.hash.match(/ma=([A-Za-z0-9]{20,})/);if(m){localStorage.setItem("bn_code",m[1]);FC=m[1];history.replaceState(null,"",location.pathname)}})();
+(function(){const m=location.hash.match(/ma=([A-Za-z0-9]{20,})/);if(m){localStorage.setItem("bn_code",m[1]);localStorage.setItem("bn_first","1");FC=m[1];history.replaceState(null,"",location.pathname)}})();
+const xpSum=d=>(d.kids||[]).reduce((a,k)=>a+(k.xp||0)+(k.pts||0)+((k.log||[]).length),0);
 const setSt=t=>{window._st=t;const e=document.getElementById("syncst");if(e)e.textContent=t};
 async function rpc(fn,body){const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SK,Authorization:"Bearer "+SK,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw 0;const t=await r.text();return t?JSON.parse(t):null}
 function push(){if(!FC)return;clearTimeout(pend);pend=setTimeout(async()=>{pend=null;try{await rpc("put_family",{p_code:FC,p_data:S,p_updated:S.u});setSt("✅ Đã đồng bộ lúc "+new Date().toLocaleTimeString("vi-VN"))}catch(e){setSt("⚠️ Chưa có mạng, sẽ tự thử lại");pend=setTimeout(push,15000)}},700)}
 async function pull(first){if(!FC||pend)return;try{const r=await rpc("get_family",{p_code:FC});const row=Array.isArray(r)?r[0]:r;
  if(!row||!row.data){if(first){S.u=Date.now();localStorage.setItem("benganoan",JSON.stringify(S));push()}return}
+ if(localStorage.getItem("bn_first")){localStorage.removeItem("bn_first");
+  if(xpSum(S)>xpSum(row.data)){S.u=Math.max(Date.now(),row.updated_at+1);localStorage.setItem("benganoan",JSON.stringify(S));push();setSt("✅ Đã đẩy điểm của máy này lên hệ thống");return}}
  const lu=S.u||0;
  if(row.updated_at>lu){if(document.querySelector(".ov,.modal"))return;S=row.data;S.u=row.updated_at;localStorage.setItem("benganoan",JSON.stringify(S));render();setSt("✅ Đã cập nhật từ máy khác lúc "+new Date().toLocaleTimeString("vi-VN"))}
  else if(row.updated_at<lu)push();else setSt("✅ Đã đồng bộ lúc "+new Date().toLocaleTimeString("vi-VN"))}catch(e){setSt("⚠️ Chưa có mạng, sẽ tự thử lại")}}
@@ -238,7 +241,7 @@ function settings(a){a.className="";
  $("#np").onchange=e=>{if(/^\d{4,6}$/.test(e.target.value)){S.pin=e.target.value;save();toast("Đã đổi mật mã")}else{toast("Mật mã 4–6 số");e.target.value=S.pin}};
  $("#at").onclick=()=>{const t=prompt("Tên nhiệm vụ?");if(!t)return;const p=+prompt("Số sao? (âm nếu là trừ điểm)","5");const i=prompt("Biểu tượng (1 emoji)","⭐")||"⭐";S.tasks.push({id:Date.now(),t,p,i});save();render()};
  $("#ar").onclick=()=>{const t=prompt("Tên phần quà?");if(!t)return;const c=+prompt("Giá bao nhiêu sao?","50");const i=prompt("Biểu tượng (1 emoji)","🎁")||"🎁";S.rewards.push({id:Date.now(),t,c,i});save();render()};
- if($("#sn"))$("#sn").onclick=()=>{FC=newCode();localStorage.setItem("bn_code",FC);S.u=Date.now();save();pull(true);render()};
+ if($("#sn"))$("#sn").onclick=()=>{FC=newCode();localStorage.setItem("bn_code",FC);save();render()};
  if($("#so"))$("#so").onclick=()=>{if(confirm("Tắt đồng bộ trên máy này? Điểm vẫn giữ nguyên trên máy.")){FC="";localStorage.removeItem("bn_code");render()}};
  if($("#sl"))$("#sl").onclick=async()=>{const l=location.origin+location.pathname+"#ma="+FC;try{await navigator.clipboard.writeText(l);toast("Đã chép link!<br><small>Dán vào Zalo gửi cho máy khác</small>")}catch(e){prompt("Chép link này gửi cho máy khác:",l)}};
  $("#cc").onclick=async()=>{const code="BENGOAN:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast("Đã chép mã!<br><small>Dán vào Zalo gửi cho vợ/chồng</small>")}catch(e){prompt("Chép mã này (giữ ngón tay → Sao chép):",code)}};
