@@ -78,7 +78,7 @@ badges:[["first","🌟","Sao đầu tiên"],["h100","💎","100 sao"],["h500","�
 let S=JSON.parse(localStorage.getItem("benganoan")||"null")||DEF;
 if(!S.kids.length)S.kids=[];
 let view="home",kid=null,tab="tasks";
-const save=()=>localStorage.setItem("benganoan",JSON.stringify(S));
+const save=()=>{S.u=Date.now();localStorage.setItem("benganoan",JSON.stringify(S));push()};
 const $=s=>document.querySelector(s);
 const K=id=>S.kids.find(k=>k.id==id);
 const lvl=k=>Math.min(PET.length-1,Math.floor((k.xp||0)/LV));
@@ -108,6 +108,20 @@ function award(k,t){const first=!k.log.length;
  if(now>before&&t.p>0){setTimeout(()=>{burst(["🎊","🎉","👑"],24);toast(`🎉 Thú cưng lên cấp!<br>${PET[now][0]} ${PET[now][1]}`);beep([523,659,784,1047,1319])},1900)}
  nb.forEach((b,i)=>setTimeout(()=>{toast(`Huy hiệu mới!<br>${b[1]} ${b[2]}`);burst([b[1]])},2200+i*2000));
  render()}
+// ===== ĐỒNG BỘ TỰ ĐỘNG (Supabase) =====
+const SB="https://civswoincqfvqvqznsnf.supabase.co",SK="sb_publishable_PxJEnpbrvGGnbyEs0h0i1w_jtiQ12xI";
+let FC=localStorage.getItem("bn_code")||"",pend=null;
+(function(){const m=location.hash.match(/ma=([A-Za-z0-9]{20,})/);if(m){localStorage.setItem("bn_code",m[1]);FC=m[1];history.replaceState(null,"",location.pathname)}})();
+const setSt=t=>{window._st=t;const e=document.getElementById("syncst");if(e)e.textContent=t};
+async function rpc(fn,body){const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SK,Authorization:"Bearer "+SK,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw 0;const t=await r.text();return t?JSON.parse(t):null}
+function push(){if(!FC)return;clearTimeout(pend);pend=setTimeout(async()=>{pend=null;try{await rpc("put_family",{p_code:FC,p_data:S,p_updated:S.u});setSt("✅ Đã đồng bộ lúc "+new Date().toLocaleTimeString("vi-VN"))}catch(e){setSt("⚠️ Chưa có mạng, sẽ tự thử lại");pend=setTimeout(push,15000)}},700)}
+async function pull(first){if(!FC||pend)return;try{const r=await rpc("get_family",{p_code:FC});const row=Array.isArray(r)?r[0]:r;
+ if(!row||!row.data){if(first){S.u=Date.now();localStorage.setItem("benganoan",JSON.stringify(S));push()}return}
+ const lu=S.u||0;
+ if(row.updated_at>lu){if(document.querySelector(".ov,.modal"))return;S=row.data;S.u=row.updated_at;localStorage.setItem("benganoan",JSON.stringify(S));render();setSt("✅ Đã cập nhật từ máy khác lúc "+new Date().toLocaleTimeString("vi-VN"))}
+ else if(row.updated_at<lu)push();else setSt("✅ Đã đồng bộ lúc "+new Date().toLocaleTimeString("vi-VN"))}catch(e){setSt("⚠️ Chưa có mạng, sẽ tự thử lại")}}
+function newCode(){return Array.from(crypto.getRandomValues(new Uint8Array(26)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("")}
+setInterval(()=>pull(),10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});pull(true);
 // ===== GAME =====
 const CAP=10; // tối đa 10 sao thưởng từ game mỗi ngày
 const QZ=[["Thủ đô của Việt Nam là gì?","Hà Nội",["TP. Hồ Chí Minh","Huế","Đà Nẵng"]],["Một năm có mấy tháng?","12",["10","11","13"]],["Mặt Trời mọc ở hướng nào?","Đông",["Tây","Nam","Bắc"]],["Nước đóng băng ở bao nhiêu độ C?","0 độ",["10 độ","50 độ","100 độ"]],["Hành tinh nào gần Mặt Trời nhất?","Sao Thủy",["Sao Hỏa","Trái Đất","Sao Kim"]],["Con vật nào to nhất trên cạn?","Voi",["Hươu cao cổ","Hổ","Tê giác"]],["Cầu vồng có mấy màu?","7 màu",["5 màu","6 màu","8 màu"]],["Con nào KHÔNG phải loài chim?","Dơi",["Đại bàng","Cú mèo","Chim sẻ"]],["Giữa lá cờ Việt Nam có gì?","Ngôi sao vàng",["Mặt trời","Hoa sen","Con rồng"]],["Vịnh Hạ Long thuộc tỉnh nào?","Quảng Ninh",["Hải Phòng","Nghệ An","Khánh Hòa"]],["Quốc khánh Việt Nam là ngày nào?","2 tháng 9",["30 tháng 4","1 tháng 6","20 tháng 11"]],["Trái Đất quay quanh gì?","Mặt Trời",["Mặt Trăng","Sao Hỏa","Sao Kim"]],["Con vật nào sống dưới nước, thở bằng mang?","Cá",["Mèo","Chim","Thỏ"]],["Một giờ có bao nhiêu phút?","60",["30","100","24"]],["Một ngày có bao nhiêu giờ?","24",["12","48","60"]],["Quả nào khi chín có màu vàng và cong cong?","Chuối",["Dưa hấu","Táo","Nho"]],["Cây xanh giúp chúng ta có gì để thở?","Khí ô-xi",["Khói","Bụi","Cát"]],["Bộ phận nào giúp ta nhìn thấy?","Đôi mắt",["Đôi tai","Cái mũi","Bàn tay"]],["Động vật nào có chiếc vòi dài?","Voi",["Hươu","Gấu","Ngựa"]],["Trong truyền thuyết, ai dâng nước đánh Sơn Tinh?","Thủy Tinh",["Lạc Long Quân","Thánh Gióng","Chử Đồng Tử"]],["Nhà nước đầu tiên của vua Hùng tên là gì?","Văn Lang",["Âu Lạc","Đại Việt","Đại Nam"]],["Quốc hoa thường được nhắc của Việt Nam là hoa gì?","Hoa sen",["Hoa hồng","Hoa mai","Hoa cúc"]],["Hình tam giác có mấy cạnh?","3",["4","5","2"]],["Hình vuông có mấy cạnh?","4",["3","5","6"]],["Tháp Eiffel nổi tiếng ở nước nào?","Pháp",["Anh","Ý","Mỹ"]],["Thú biển nào to nhất thế giới?","Cá voi xanh",["Cá mập","Cá heo","Hải cẩu"]],["Thức ăn nào giúp xương chắc khỏe?","Sữa",["Kẹo","Nước ngọt","Bánh quy"]],["Mỗi ngày nên đánh răng ít nhất mấy lần?","2 lần",["0 lần","5 lần","10 lần"]],["Số nào lớn nhất?","101",["99","90","9"]],["Mùa nào nóng nhất trong năm?","Mùa hè",["Mùa đông","Mùa xuân","Mùa thu"]]];
@@ -208,7 +222,8 @@ function settings(a){a.className="";
  <div class="card"><b>Cửa hàng quà</b>${S.rewards.map(t=>`<div class="row"><span style="flex:0 0 36px;font-size:26px">${t.i}</span><input value="${t.t}" data-rt="${t.id}"><input type="number" value="${t.c}" data-rc="${t.id}" style="flex:0 0 70px"><button class="btn r" data-rd="${t.id}" style="flex:0 0 44px;padding:8px">✖</button></div>`).join("")}<button class="btn g" id="ar">➕ Thêm quà</button></div>
  <div class="card"><b>Các bé</b>${S.kids.map(k=>`<div class="row"><span style="flex:0 0 36px;font-size:26px">${k.a}</span><span>${k.n}</span><button class="btn y" data-kp="${k.id}">± Sao</button><button class="btn r" data-kd="${k.id}" style="flex:0 0 44px;padding:8px">🗑️</button></div>`).join("")}</div>
  <div class="card"><b>Mật mã bố mẹ</b><input id="np" value="${S.pin}" inputmode="numeric" maxlength="6"><small>Mặc định 1234, nên đổi để bé không tự chấm điểm.</small></div>
- <div class="card"><b>🔄 Đồng bộ nhanh giữa bố và mẹ</b><div class="row" style="margin:8px 0"><button class="btn g" id="cc">📋 Chép mã điểm</button><button class="btn y" id="dc">📥 Dán mã điểm</button></div><small>Bố chấm xong → bấm «Chép mã» → gửi mã qua Zalo cho mẹ → mẹ mở app, bấm «Dán mã». Không cần mạng riêng, không cần tài khoản.</small></div>
+ <div class="card"><b>☁️ Đồng bộ tự động (bố, mẹ, máy tính)</b><div id="syncst" style="margin:6px 0;font-weight:700">${FC?(window._st||"Đang kết nối..."):"Chưa bật"}</div>${FC?`<div class="row"><button class="btn g" id="sl">🔗 Chép link cho máy khác</button><button class="btn r" id="so">⛔ Tắt</button></div><small>Gửi link qua Zalo, máy kia mở link một lần là tự nối. Ai có link này đều xem và chấm được điểm, đừng đăng công khai.</small>`:`<button class="btn g" id="sn" style="width:100%">☁️ Bật đồng bộ</button><small>Máy bật đầu tiên là máy có điểm đúng nhất.</small>`}</div>
+ <div class="card"><b>🔄 Đồng bộ thủ công (dự phòng)</b><div class="row" style="margin:8px 0"><button class="btn g" id="cc">📋 Chép mã điểm</button><button class="btn y" id="dc">📥 Dán mã điểm</button></div><small>Bố chấm xong → bấm «Chép mã» → gửi mã qua Zalo cho mẹ → mẹ mở app, bấm «Dán mã». Không cần mạng riêng, không cần tài khoản.</small></div>
  <div class="card"><b>Sao lưu / chuyển sang điện thoại khác</b><div class="row" style="margin-top:8px"><button class="btn" id="ex">📤 Xuất dữ liệu</button><button class="btn" id="im">📥 Nhập dữ liệu</button></div><small>Xuất ra rồi gửi cho bố/mẹ qua Zalo để đồng bộ.</small></div>`;
  const E=(s,f)=>a.querySelectorAll(s).forEach(f);
  $("#bk").onclick=()=>{save();view="home";render()};
@@ -223,6 +238,9 @@ function settings(a){a.className="";
  $("#np").onchange=e=>{if(/^\d{4,6}$/.test(e.target.value)){S.pin=e.target.value;save();toast("Đã đổi mật mã")}else{toast("Mật mã 4–6 số");e.target.value=S.pin}};
  $("#at").onclick=()=>{const t=prompt("Tên nhiệm vụ?");if(!t)return;const p=+prompt("Số sao? (âm nếu là trừ điểm)","5");const i=prompt("Biểu tượng (1 emoji)","⭐")||"⭐";S.tasks.push({id:Date.now(),t,p,i});save();render()};
  $("#ar").onclick=()=>{const t=prompt("Tên phần quà?");if(!t)return;const c=+prompt("Giá bao nhiêu sao?","50");const i=prompt("Biểu tượng (1 emoji)","🎁")||"🎁";S.rewards.push({id:Date.now(),t,c,i});save();render()};
+ if($("#sn"))$("#sn").onclick=()=>{FC=newCode();localStorage.setItem("bn_code",FC);S.u=Date.now();save();pull(true);render()};
+ if($("#so"))$("#so").onclick=()=>{if(confirm("Tắt đồng bộ trên máy này? Điểm vẫn giữ nguyên trên máy.")){FC="";localStorage.removeItem("bn_code");render()}};
+ if($("#sl"))$("#sl").onclick=async()=>{const l=location.origin+location.pathname+"#ma="+FC;try{await navigator.clipboard.writeText(l);toast("Đã chép link!<br><small>Dán vào Zalo gửi cho máy khác</small>")}catch(e){prompt("Chép link này gửi cho máy khác:",l)}};
  $("#cc").onclick=async()=>{const code="BENGOAN:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast("Đã chép mã!<br><small>Dán vào Zalo gửi cho vợ/chồng</small>")}catch(e){prompt("Chép mã này (giữ ngón tay → Sao chép):",code)}};
  $("#dc").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t.startsWith("BENGOAN:"))t=prompt("Dán mã điểm vào đây:")||"";t=t.trim();if(!t.startsWith("BENGOAN:"))return toast("Mã không đúng");try{const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(8)))));if(!d.kids)throw 0;if(confirm("Thay toàn bộ điểm trên máy này bằng điểm từ mã vừa dán?")){S=d;save();render();toast("Đã đồng bộ ✅")}}catch(e){toast("Mã bị lỗi, thử chép lại")}};
  $("#ex").onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:"application/json"});const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="be-ngoan-"+today()+".json";l.click()};
