@@ -48,11 +48,7 @@ input,select{font:inherit;padding:10px;border-radius:12px;border:2px solid #ddd;
 .gbox{width:100%;max-width:520px;text-align:center;padding-top:10px}
 .opt{display:block;width:100%;background:#fff;border:3px solid #d8ccff;border-radius:20px;padding:16px;margin:8px 0;font:inherit;font-size:22px;font-weight:800;color:#33265c;box-shadow:0 5px 0 #0001;cursor:pointer}
 .grid .opt{margin:0;font-size:30px}
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.mc{aspect-ratio:1;position:relative;perspective:600px;cursor:pointer}
-.mc span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;border-radius:16px;backface-visibility:hidden;transition:transform .35s}
-.mc .f{background:linear-gradient(135deg,#7c4dff,#29b6f6);color:#fff}.mc .b{background:#fff;border:3px solid #ffc400;transform:rotateY(180deg)}
-.mc.on .f,.mc.ok .f{transform:rotateY(180deg)}.mc.on .b,.mc.ok .b{transform:rotateY(0)}.mc.ok .b{background:#d9ffe5;border-color:#2ecc71}
+details.card summary{cursor:pointer;font-size:17px}details.card ul{padding-left:18px;margin:6px 0 12px;font-size:14px;line-height:1.45}.opt small{font-size:13px;color:#8a7bb5;font-weight:600}
 .fly{position:fixed;font-size:40px;pointer-events:none;z-index:99;animation:fly 1.3s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
 .toast{position:fixed;top:30%;left:50%;transform:translateX(-50%);background:#fff;padding:18px 28px;border-radius:26px;font-size:28px;font-weight:900;z-index:100;box-shadow:0 10px 40px #0004;animation:pop .4s;text-align:center}
@@ -61,6 +57,7 @@ input,select{font:inherit;padding:10px;border-radius:12px;border:2px solid #ddd;
 </head>
 <body>
 <div id="app"></div>
+<script src="cauhoi.js"></script>
 <script>
 const AV=["🦁","🐯","🐼","🦊","🐰","🐻","🦄","🐸","🐧","🐵","🦖","🐱"];
 const CLR=["#ffe0e0","#e0f0ff","#e3ffe8","#fff3c9","#f0e3ff","#ffe8d1"];
@@ -125,12 +122,13 @@ async function pull(first){if(!FC||pend)return;try{const r=await rpc("get_family
  else if(row.updated_at<lu)push();else setSt("✅ Đã đồng bộ lúc "+new Date().toLocaleTimeString("vi-VN"))}catch(e){setSt("⚠️ Chưa có mạng, sẽ tự thử lại")}}
 function newCode(){return Array.from(crypto.getRandomValues(new Uint8Array(26)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("")}
 setInterval(()=>pull(),10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});pull(true);
-// ===== GAME =====
+// ===== GAME ĐỐ VUI (1000 câu) =====
 const CAP=10; // tối đa 10 sao thưởng từ game mỗi ngày
-const QZ=[["Thủ đô của Việt Nam là gì?","Hà Nội",["TP. Hồ Chí Minh","Huế","Đà Nẵng"]],["Một năm có mấy tháng?","12",["10","11","13"]],["Mặt Trời mọc ở hướng nào?","Đông",["Tây","Nam","Bắc"]],["Nước đóng băng ở bao nhiêu độ C?","0 độ",["10 độ","50 độ","100 độ"]],["Hành tinh nào gần Mặt Trời nhất?","Sao Thủy",["Sao Hỏa","Trái Đất","Sao Kim"]],["Con vật nào to nhất trên cạn?","Voi",["Hươu cao cổ","Hổ","Tê giác"]],["Cầu vồng có mấy màu?","7 màu",["5 màu","6 màu","8 màu"]],["Con nào KHÔNG phải loài chim?","Dơi",["Đại bàng","Cú mèo","Chim sẻ"]],["Giữa lá cờ Việt Nam có gì?","Ngôi sao vàng",["Mặt trời","Hoa sen","Con rồng"]],["Vịnh Hạ Long thuộc tỉnh nào?","Quảng Ninh",["Hải Phòng","Nghệ An","Khánh Hòa"]],["Quốc khánh Việt Nam là ngày nào?","2 tháng 9",["30 tháng 4","1 tháng 6","20 tháng 11"]],["Trái Đất quay quanh gì?","Mặt Trời",["Mặt Trăng","Sao Hỏa","Sao Kim"]],["Con vật nào sống dưới nước, thở bằng mang?","Cá",["Mèo","Chim","Thỏ"]],["Một giờ có bao nhiêu phút?","60",["30","100","24"]],["Một ngày có bao nhiêu giờ?","24",["12","48","60"]],["Quả nào khi chín có màu vàng và cong cong?","Chuối",["Dưa hấu","Táo","Nho"]],["Cây xanh giúp chúng ta có gì để thở?","Khí ô-xi",["Khói","Bụi","Cát"]],["Bộ phận nào giúp ta nhìn thấy?","Đôi mắt",["Đôi tai","Cái mũi","Bàn tay"]],["Động vật nào có chiếc vòi dài?","Voi",["Hươu","Gấu","Ngựa"]],["Trong truyền thuyết, ai dâng nước đánh Sơn Tinh?","Thủy Tinh",["Lạc Long Quân","Thánh Gióng","Chử Đồng Tử"]],["Nhà nước đầu tiên của vua Hùng tên là gì?","Văn Lang",["Âu Lạc","Đại Việt","Đại Nam"]],["Quốc hoa thường được nhắc của Việt Nam là hoa gì?","Hoa sen",["Hoa hồng","Hoa mai","Hoa cúc"]],["Hình tam giác có mấy cạnh?","3",["4","5","2"]],["Hình vuông có mấy cạnh?","4",["3","5","6"]],["Tháp Eiffel nổi tiếng ở nước nào?","Pháp",["Anh","Ý","Mỹ"]],["Thú biển nào to nhất thế giới?","Cá voi xanh",["Cá mập","Cá heo","Hải cẩu"]],["Thức ăn nào giúp xương chắc khỏe?","Sữa",["Kẹo","Nước ngọt","Bánh quy"]],["Mỗi ngày nên đánh răng ít nhất mấy lần?","2 lần",["0 lần","5 lần","10 lần"]],["Số nào lớn nhất?","101",["99","90","9"]],["Mùa nào nóng nhất trong năm?","Mùa hè",["Mùa đông","Mùa xuân","Mùa thu"]]];
-const MEM=["🐶","🐱","🦁","🐼","🐸","🦄","🐙","🦋","🍎","🍉","🚀","⚽","🎈","🌈","🍕","🎸"];
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const CATS={"Động vật & Thiên nhiên":"🐾","Vũ trụ & Khoa học":"🚀","Cơ thể & Sức khỏe":"💪","Việt Nam":"🇻🇳","Thế giới":"🌍","Tiếng Việt & Tiếng Anh":"📖","Đạo đức & Kỹ năng sống":"💖","Môi trường":"🌱","Công nghệ & Tư duy":"💻","Nghề nghiệp":"👩‍⚕️","Nghệ thuật & Thể thao":"🎨","Đố mẹo & Logic":"🧩","Toán vui":"➕"};
+let QB=[];try{QB=QRAW.split("\n").map((l,i)=>{const p=l.split("|");return{id:i,c:p[0],q:p[1],a:p[2],w:p.slice(3)}}).filter(x=>x.w&&x.w.length==3)}catch(e){}
+const getSeen=k=>{try{return new Set(JSON.parse(localStorage.getItem("bn_seen_"+k.id)||"[]"))}catch(e){return new Set()}};
+const putSeen=(k,s)=>localStorage.setItem("bn_seen_"+k.id,JSON.stringify([...s]));
 function playReward(k,stars,name){const td=today();if(k.gd!=td){k.gd=td;k.gs=0}
  const g=Math.min(stars,Math.max(0,CAP-(k.gs||0)));k.gs=(k.gs||0)+g;
  if(g<=0){save();render();return toast(stars>0?"Hôm nay con nhận đủ "+CAP+" ⭐ từ game rồi!<br><small>Mai chơi tiếp nhé 😊</small>":"Cố lên lần sau nhé!")}
@@ -140,46 +138,47 @@ function gResult(ov,k,name,line,stars,again){const left=Math.max(0,CAP-(k.gd==to
  ov.innerHTML=`<div class="gbox"><div class="pet">${stars>=4?"🏆":stars>=1?"🎉":"💪"}</div><h2>${line}</h2><div class="big">${stars>0?"+"+stars+" ⭐":"Thử lại nhé!"}</div><small>Hôm nay còn nhận được tối đa ${left} ⭐ từ game</small><div class="row" style="margin-top:14px"><button class="btn y" id="ag">🔁 Chơi lại</button><button class="btn g" id="dn">Nhận sao ✔</button></div></div>`;
  let got=false;const take=()=>{if(!got){got=true;ov.remove();playReward(k,stars,name)}};
  $("#dn").onclick=take;$("#ag").onclick=()=>{take();setTimeout(again,2600)}}
-function gMenu(k){const ov=overlay();const left=Math.max(0,CAP-(k.gd==today()?(k.gs||0):0));
- ov.innerHTML=`<div class="gbox"><h2>🎮 Sân chơi trí tuệ</h2><small>Thắng game được thưởng sao, tối đa ${CAP} ⭐/ngày. Hôm nay còn ${left} ⭐</small>
- <div class="opt" data-g="m0">🚀 Toán Phi Thuyền – Dễ</div><div class="opt" data-g="m1">🚀 Toán Phi Thuyền – Vừa</div><div class="opt" data-g="m2">🚀 Toán Phi Thuyền – Khó (nhân chia)</div>
- <div class="opt" data-g="mem">🃏 Lật thẻ trí nhớ</div><div class="opt" data-g="qz">🧠 Đố vui kiến thức</div><button class="btn r" id="gx" style="margin-top:10px">Đóng</button></div>`;
+function gMenu(k){const ov=overlay();const left=Math.max(0,CAP-(k.gd==today()?(k.gs||0):0));const seen=getSeen(k);
+ if(!QB.length){ov.innerHTML=`<div class="gbox"><h2>🧠 Đố vui</h2><p>Chưa tải được kho câu hỏi. Hãy mở lại app khi có mạng nhé.</p><button class="btn r" id="gx">Đóng</button></div>`;$("#gx").onclick=()=>ov.remove();return}
+ const cnt={};QB.forEach(x=>cnt[x.c]=(cnt[x.c]||0)+1);
+ ov.innerHTML=`<div class="gbox"><h2>🧠 Đố vui kiến thức</h2><small>${QB.length} câu · ${Object.keys(cnt).length} chủ đề · 10 câu mỗi lượt<br>Con đã gặp ${seen.size}/${QB.length} câu · hôm nay còn nhận được ${left} ⭐ từ game</small>
+ <div class="opt" data-c="*">🎲 Tất cả chủ đề (ngẫu nhiên)</div>
+ ${Object.keys(CATS).filter(c=>cnt[c]).map(c=>`<div class="opt" data-c="${c}">${CATS[c]} ${c} <small>(${cnt[c]} câu)</small></div>`).join("")}
+ <button class="btn r" id="gx" style="margin-top:10px">Đóng</button></div>`;
  $("#gx").onclick=()=>ov.remove();
- ov.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ov.remove();const g=b.dataset.g;if(g[0]=="m"&&g!="mem")mathGame(k,+g[1]);else if(g=="mem")memGame(k);else quizGame(k)})}
-function mathGame(k,lv){const ov=overlay();let n=0,ok=0,combo=0;
- const names=["Dễ","Vừa","Khó"];
- function gen(){let a,b,q,ans;
-  if(lv==0){a=rnd(1,10);b=rnd(1,10);if(Math.random()<.5){q=`${a} + ${b}`;ans=a+b}else{if(a<b)[a,b]=[b,a];q=`${a} − ${b}`;ans=a-b}}
-  else if(lv==1){a=rnd(10,60);b=rnd(5,40);const t=rnd(0,2);if(t==0){q=`${a} + ${b}`;ans=a+b}else if(t==1){if(a<b)[a,b]=[b,a];q=`${a} − ${b}`;ans=a-b}else{a=rnd(2,6);b=rnd(2,6);q=`${a} × ${b}`;ans=a*b}}
-  else{a=rnd(2,9);b=rnd(2,9);if(Math.random()<.6){q=`${a} × ${b}`;ans=a*b}else{q=`${a*b} ÷ ${a}`;ans=b}}
-  const o=new Set([ans]);while(o.size<4){const w=ans+rnd(-8,8);if(w>=0)o.add(w)}return{q,ans,o:shuf([...o])}}
- function next(){if(n==10){const st=ok>=10?5:ok>=8?4:ok>=6?3:ok>=4?1:0;return gResult(ov,k,"Toán Phi Thuyền",`Đúng ${ok}/10 câu!`,st,()=>mathGame(k,lv))}
-  n++;const g=gen();
-  ov.innerHTML=`<div class="gbox"><div class="top"><b>🚀 Mức ${names[lv]}</b><b>Câu ${n}/10 · ✅ ${ok}${combo>=3?" 🔥"+combo:""}</b></div><div class="bar"><i style="width:${n*10}%"></i></div><div class="big" style="font-size:56px;margin:18px 0">${g.q} = ?</div><div class="grid">${g.o.map(x=>`<button class="opt" data-v="${x}">${x}</button>`).join("")}</div><button class="btn w" id="gq" style="margin-top:12px">Thoát</button></div>`;
-  $("#gq").onclick=()=>ov.remove();
+ ov.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ov.remove();quizGame(k,b.dataset.c)})}
+function quizGame(k,cat){const ov=overlay();let i=0,ok=0,streak=0;
+ const pool=QB.filter(x=>cat=="*"||x.c==cat);const seen=getSeen(k);
+ let fresh=pool.filter(x=>!seen.has(x.id));if(fresh.length<10){pool.forEach(x=>seen.delete(x.id));fresh=pool.slice()}
+ const qs=shuf(fresh).slice(0,10);
+ const title=cat=="*"?"🎲 Tổng hợp":(CATS[cat]||"")+" "+cat;
+ function next(){if(i==qs.length){putSeen(k,seen);const st=ok>=10?5:ok>=9?4:ok>=8?3:ok>=6?2:ok>=4?1:0;return gResult(ov,k,"Đố vui kiến thức",`Đúng ${ok}/${qs.length} câu!`,st,()=>quizGame(k,cat))}
+  const q=qs[i++];seen.add(q.id);const o=shuf([q.a,...q.w]);
+  ov.innerHTML=`<div class="gbox"><div class="top"><b style="font-size:14px">${title}</b><b>Câu ${i}/${qs.length} · ✅ ${ok}${streak>=3?" 🔥"+streak:""}</b></div><div class="bar"><i style="width:${i*100/qs.length}%"></i></div><div class="big" style="font-size:24px;color:#33265c;margin:16px 0">${q.q}</div><button class="btn w" id="rd" style="margin-bottom:6px">🔊 Đọc to</button>${o.map(x=>`<button class="opt" data-v="${x.replace(/"/g,"&quot;")}">${x}</button>`).join("")}<button class="btn w" id="gq" style="margin-top:12px">Thoát</button></div>`;
+  $("#gq").onclick=()=>{putSeen(k,seen);ov.remove()};
+  $("#rd").onclick=()=>say(q.q);
+  if(k.mode=="little")say(q.q);
   ov.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ov.querySelectorAll("[data-v]").forEach(x=>x.disabled=true);
-   if(+b.dataset.v==g.ans){ok++;combo++;b.style.background="#2ecc71";b.style.color="#fff";beep(combo>=3?[659,784,1047]:[659,880]);if(combo==3)burst(["🔥","⭐"],8)}
-   else{combo=0;b.style.background="#ff5252";b.style.color="#fff";beep([220,160],1);ov.querySelectorAll("[data-v]").forEach(x=>{if(+x.dataset.v==g.ans)x.style.background="#2ecc71"})}
-   setTimeout(next,750)})}
+   if(b.dataset.v==q.a){ok++;streak++;b.style.background="#2ecc71";b.style.color="#fff";beep(streak>=3?[659,784,1047]:[659,880]);if(streak==3)burst(["🔥","⭐"],8)}
+   else{streak=0;b.style.background="#ff5252";b.style.color="#fff";beep([220,160],1);ov.querySelectorAll("[data-v]").forEach(x=>{if(x.dataset.v==q.a)x.style.background="#2ecc71"})}
+   setTimeout(next,b.dataset.v==q.a?900:1500)})}
  next()}
-function memGame(k){const ov=overlay();const sel=shuf(MEM).slice(0,8);const cards=shuf([...sel,...sel]);let open=[],moves=0,found=0,lock=false;
- ov.innerHTML=`<div class="gbox"><div class="top"><b>🃏 Lật thẻ trí nhớ</b><b id="mv">Lượt: 0</b></div><div class="mgrid">${cards.map((c,i)=>`<div class="mc" data-i="${i}"><span class="f">❓</span><span class="b">${c}</span></div>`).join("")}</div><button class="btn w" id="gq" style="margin-top:12px">Thoát</button></div>`;
- $("#gq").onclick=()=>ov.remove();
- ov.querySelectorAll(".mc").forEach(c=>c.onclick=()=>{if(lock||c.classList.contains("on")||c.classList.contains("ok"))return;c.classList.add("on");beep([500]);open.push(c);
-  if(open.length==2){moves++;$("#mv").textContent="Lượt: "+moves;lock=true;const[a,b]=open;
-   if(cards[a.dataset.i]==cards[b.dataset.i]){a.classList.add("ok");b.classList.add("ok");found++;open=[];lock=false;beep([784,1047]);
-    if(found==8)setTimeout(()=>{const st=moves<=10?5:moves<=14?4:moves<=18?3:1;gResult(ov,k,"Lật thẻ trí nhớ",`Xong sau ${moves} lượt!`,st,()=>memGame(k))},700)}
-   else setTimeout(()=>{a.classList.remove("on");b.classList.remove("on");open=[];lock=false},800)}})}
-function quizGame(k){const ov=overlay();const qs=shuf(QZ).slice(0,8);let i=0,ok=0;
- function next(){if(i==8){const st=ok>=8?5:ok>=7?4:ok>=5?3:ok>=3?1:0;return gResult(ov,k,"Đố vui kiến thức",`Đúng ${ok}/8 câu!`,st,()=>quizGame(k))}
-  const q=qs[i++];const o=shuf([q[1],...q[2]]);
-  ov.innerHTML=`<div class="gbox"><div class="top"><b>🧠 Đố vui</b><b>Câu ${i}/8 · ✅ ${ok}</b></div><div class="bar"><i style="width:${i*12.5}%"></i></div><div class="big" style="font-size:24px;color:#33265c;margin:16px 0">${q[0]}</div>${o.map(x=>`<button class="opt" data-v="${x}">${x}</button>`).join("")}<button class="btn w" id="gq" style="margin-top:12px">Thoát</button></div>`;
-  $("#gq").onclick=()=>ov.remove();
-  ov.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ov.querySelectorAll("[data-v]").forEach(x=>x.disabled=true);
-   if(b.dataset.v==q[1]){ok++;b.style.background="#2ecc71";b.style.color="#fff";beep([659,880,1047])}
-   else{b.style.background="#ff5252";b.style.color="#fff";beep([220,160],1);ov.querySelectorAll("[data-v]").forEach(x=>{if(x.dataset.v==q[1])x.style.background="#2ecc71"})}
-   setTimeout(next,1000)})}
- next()}
+// ===== GÓC GAME HAY CHO BÉ (giới thiệu, chơi ngoài app) =====
+const GAMEHAY=`<details class="card"><summary><b>🌟 Game hay, bổ ích cho bé (chơi ngoài app)</b></summary>
+<p style="font-size:13px;color:#8a7bb5">Bố mẹ xem độ tuổi, giá và đánh giá trên kho ứng dụng trước khi tải cho con nhé. Nên chơi có giờ giấc cùng con.</p>
+<b>🧠 Tư duy logic &amp; giải đố</b><ul>
+<li><b>Minecraft (Creative / Education)</b>: xây thế giới từ khối vuông, rèn tư duy không gian, lập kế hoạch và kiên nhẫn.</li>
+<li><b>Baba Is You</b>: luật chơi là các khối chữ trên màn hình, giúp trẻ tư duy linh hoạt, phá lối mòn.</li>
+<li><b>Human Resource Machine</b>: dạy tư duy lập trình cơ bản bằng cách sắp xếp câu lệnh.</li>
+<li><b>Scribblenauts Unlimited</b>: gõ từ tiếng Anh để triệu hồi đồ vật, mở rộng vốn từ và trí tưởng tượng.</li></ul>
+<b>💖 Nhân văn &amp; cảm xúc</b><ul>
+<li><b>Alba: A Wildlife Adventure</b>: cô bé Alba chụp ảnh động vật, dọn rác, nuôi dưỡng tình yêu thiên nhiên.</li>
+<li><b>Unravel Two</b>: hai sinh vật len gắn kết, đề cao đồng đội, sẻ chia, giúp đỡ nhau.</li>
+<li><b>A Short Hike</b>: chú chim nhỏ leo núi, học cách kiên trì và giúp đỡ bạn bè.</li></ul>
+<b>🔬 Sáng tạo &amp; khoa học</b><ul>
+<li><b>Toca Life World</b>: tự tạo câu chuyện, thiết kế nhân vật, khám phá các nghề nghiệp.</li>
+<li><b>Kerbal Space Program (Sandbox)</b>: làm quen lực hút, vật lý, hàng không vũ trụ bằng cách lắp tên lửa.</li>
+<li><b>Animal Crossing: New Horizons</b>: quản lý đảo hoang, sắp xếp không gian, ứng xử lịch sự với cư dân.</li></ul></details>`;
 // màn hình
 function render(){const a=$("#app");
  if(view=="home")return home(a);if(view=="kid")return kidView(a);if(view=="set")return settings(a)}
@@ -203,7 +202,7 @@ function kidView(a){const k=K(kid);if(!k){view="home";return render()}
  const L=lvl(k);
  let body="";
  if(tab=="tasks")body=`<div class="grid">${S.tasks.map(t=>`<div class="task ${t.p>0?"good":"bad"}" data-t="${t.id}"><span class="ic">${t.i}</span>${t.t}<small>${t.p>0?"+":""}${t.p} ⭐</small></div>`).join("")}</div><p style="text-align:center;color:#8a7bb5">🔒 Bố mẹ bấm vào để chấm điểm</p>`;
- if(tab=="play"){const left=Math.max(0,CAP-(k.gd==today()?(k.gs||0):0));body=`<div class="card" style="text-align:center"><div class="pet" style="font-size:80px">🎮</div><h2>Sân chơi trí tuệ</h2><p>Toán Phi Thuyền · Lật thẻ · Đố vui<br>Hôm nay còn nhận được <b>${left} ⭐</b> từ game</p><button class="btn g" id="go" style="font-size:22px;padding:16px 30px">▶ Chơi ngay</button></div>`}
+ if(tab=="play"){const left=Math.max(0,CAP-(k.gd==today()?(k.gs||0):0));body=`<div class="card" style="text-align:center"><div class="pet" style="font-size:80px">🎮</div><h2>🧠 Đố vui kiến thức</h2><p>1000 câu hỏi · 13 chủ đề<br>Hôm nay còn nhận được <b>${left} ⭐</b> từ game</p><button class="btn g" id="go" style="font-size:22px;padding:16px 30px">▶ Chơi ngay</button></div>`+GAMEHAY}
  if(tab=="shop")body=`<div class="grid">${S.rewards.map(r=>`<div class="task" data-r="${r.id}" style="${k.pts>=r.c?"border-color:var(--g)":"opacity:.55"}"><span class="ic">${r.i}</span>${r.t}<small>⭐ ${r.c}</small></div>`).join("")}</div><p style="text-align:center;color:#8a7bb5">Cố lên! Đủ sao thì bố mẹ sẽ đổi quà cho con</p>`;
  if(tab=="badge")body=`<div class="card"><div class="badges">${S.badges.map(b=>`<div class="badge ${k.b.includes(b[0])?"":"off"}"><b>${b[1]}</b>${b[2]}</div>`).join("")}</div></div>
   <div class="card"><b>Lịch sử gần đây</b>${k.log.slice(0,25).map(l=>`<div class="log"><span>${l.i} ${l.t}</span><b style="color:${l.p>0?"#1f9a52":"#d33"}">${l.p>0?"+":""}${l.p}</b></div>`).join("")||"<p>Chưa có gì. Mình bắt đầu nào!</p>"}</div>`;
